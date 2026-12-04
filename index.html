@@ -729,6 +729,7 @@
   </nav>
 
   <script>
+    // Pastikan URL ini sesuai dengan URL Web App Apps Script terbaru Anda
     const API_URL = 'https://script.google.com/macros/s/AKfycbwjwUA23sjFPyGrZ9PJCBw-VdXzXIb1PXcjVXalKgxXa5mJTazW2vs1EKSHk4H-9EsI/exec';
 
     const STORAGE_KEY = 'NICESO_SPV_AUTH';
@@ -771,7 +772,6 @@
     function scrollToSection(sectionId, btnEl) {
       const target = document.getElementById(sectionId);
       if (!target || target.offsetParent === null) {
-        // Jika form belum terbuka (toko belum dipilih), arahkan ke filter
         const filterEl = document.getElementById('secFilter');
         if (filterEl) filterEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
@@ -813,7 +813,7 @@
           
           callApi('verifyLogin', { spvName: authData.spvName, password: authData.password })
             .then(function(res) {
-              if (res.success) {
+              if (res && res.success) {
                 loginSuccess(res.spvName);
               } else {
                 localStorage.removeItem(STORAGE_KEY);
@@ -842,13 +842,16 @@
       const select = document.getElementById('loginSpv');
       callApi('getSpvList')
         .then(function(spvList) {
+          if (!Array.isArray(spvList)) {
+            throw new Error(spvList && spvList.message ? spvList.message : 'Respon server tidak valid');
+          }
           select.innerHTML = '<option value="" disabled selected>-- Pilih Supervisor --</option>';
           spvList.forEach(function(spv) {
             select.innerHTML += `<option value="${spv}">${spv}</option>`;
           });
         })
-        .catch(function() {
-          select.innerHTML = '<option value="" disabled selected>Gagal memuat daftar (Cek API_URL)</option>';
+        .catch(function(err) {
+          select.innerHTML = `<option value="" disabled selected>Gagal memuat daftar (${err.message})</option>`;
         });
     }
 
@@ -894,7 +897,7 @@
         .then(function(res) {
           btn.disabled = false;
           btn.innerHTML = '<span>Masuk ke Dashboard</span> <i class="bi bi-arrow-right ms-1"></i>';
-          if (res.success) {
+          if (res && res.success) {
             if (remember) {
               localStorage.setItem(STORAGE_KEY, JSON.stringify({ spvName: spv, password: pass }));
             } else {
@@ -902,7 +905,7 @@
             }
             loginSuccess(res.spvName);
           } else {
-            errBox.textContent = res.message;
+            errBox.textContent = (res && res.message) ? res.message : 'Login gagal.';
             errBox.classList.remove('d-none');
           }
         })
@@ -926,16 +929,30 @@
       fetchStoreData();
     }
 
-    function fetchStoreData() {
+    function fetchStoreData(keepSelection = false) {
+      const prevPeriode = keepSelection ? document.getElementById('selectPeriode').value : '';
+      const prevTokoIdx = keepSelection ? document.getElementById('selectToko').value : '';
+
       callApi('getSpvData', { spvName: loggedInSpv })
         .then(function(res) {
+          if (!res || !Array.isArray(res.periods)) {
+            throw new Error(res && res.message ? res.message : 'Format data server tidak valid.');
+          }
           appDataCache = res;
           const selectP = document.getElementById('selectPeriode');
           selectP.innerHTML = '<option value="" disabled selected>-- Pilih Periode --</option>';
           res.periods.forEach(function(p) {
             selectP.innerHTML += `<option value="${p}">${p}</option>`;
           });
-          if (res.periods.length === 1) {
+
+          if (keepSelection && prevPeriode && res.periods.includes(prevPeriode)) {
+            selectP.value = prevPeriode;
+            renderStoreList(true);
+            const selectT = document.getElementById('selectToko');
+            if (prevTokoIdx !== '' && selectT.querySelector(`option[value="${prevTokoIdx}"]`)) {
+              selectT.value = prevTokoIdx;
+            }
+          } else if (res.periods.length === 1) {
             selectP.value = res.periods[0];
             renderStoreList();
           }
@@ -945,11 +962,13 @@
         });
     }
 
-    function renderStoreList() {
+    function renderStoreList(keepFormVisible = false) {
       const periode = document.getElementById('selectPeriode').value;
       const selectT = document.getElementById('selectToko');
-      document.getElementById('storeInputForm').classList.add('d-none');
-      document.getElementById('statusStorePill').classList.add('d-none');
+      if (!keepFormVisible) {
+        document.getElementById('storeInputForm').classList.add('d-none');
+        document.getElementById('statusStorePill').classList.add('d-none');
+      }
 
       const stores = appDataCache.storeMap[periode] || [];
       selectT.innerHTML = '<option value="" disabled selected>-- Pilih Toko Binaan --</option>';
@@ -1020,17 +1039,17 @@
           btnText.textContent = 'Kirim Laporan Bulanan';
           alertBox.classList.remove('d-none');
           
-          if (res.success) {
+          if (res && res.success) {
             alertBox.style.backgroundColor = '#ecfdf5';
             alertBox.style.color = '#065f46';
             alertBox.style.border = '1px solid #a7f3d0';
             alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-2 fs-5" style="color: #0e9f6e;"></i> <strong>Laporan Diterima:</strong> Seluruh indikator evaluasi untuk <strong>${payload.kodeToko}</strong> telah berhasil diperbarui di sistem.`;
-            fetchStoreData();
+            fetchStoreData(true);
           } else {
             alertBox.style.backgroundColor = '#fef2f2';
             alertBox.style.color = '#991b1b';
             alertBox.style.border = '1px solid #fecaca';
-            alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Gagal:</strong> ${res.message}`;
+            alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Gagal:</strong> ${res && res.message ? res.message : 'Gagal menyimpan data.'}`;
           }
         })
         .catch(function(err) {
