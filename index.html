@@ -2,50 +2,36 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Portal Evaluasi Kinerja Toko - NICESO</title>
+  <title>Portal Monitoring & Evaluasi Toko - NICESO</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Icon Browser (Favicon) -->
-  <link rel="icon" type="image/webp" href="./Penilaian%20Barat%203%20Badge.webp">
-  <link rel="shortcut icon" type="image/webp" href="./Penilaian%20Barat%203%20Badge.webp">
-  <link rel="apple-touch-icon" href="./Penilaian%20Barat%203%20Badge.webp">
-  <meta name="theme-color" content="#0f172a">
-  
-  <!-- Fonts: Plus Jakarta Sans -->
+  <!-- Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <!-- Bootstrap 5 & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <style>
     :root {
-      /* Palette Warna Tema Stock Opname NICESO */
-      --niceso-red: #c00000;
-      --niceso-dark-red: #990000;
-      --niceso-red-light: #fef2f2;
-      --niceso-red-border: #fecaca;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
+      --niceso-red: #e11d48;
+      --niceso-red-dark: #be123c;
+      --niceso-red-light: #fff1f2;
+      --niceso-red-border: #fecdd3;
       --surface: #ffffff;
       --bg: #f8fafc;
-      --border: #e5e7eb;
+      --border: #e2e8f0;
       --text-main: #0f172a;
       --text-secondary: #475569;
       --text-muted: #94a3b8;
-      --success: #0e9f6e;
-      --ring: rgba(192, 0, 0, 0.16);
+      --ring: rgba(225, 29, 72, 0.18);
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
@@ -55,20 +41,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ruang bawah agar konten tidak tertutup bubble nav */
-    main.container {
-      padding-bottom: 110px !important;
-    }
-
-    /* Top Navigation (Slate-900 + Aksen Merah NICESO) */
+    /* Top Navigation */
     .top-navbar {
-      background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
-      border-bottom: 3px solid var(--niceso-red);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--niceso-red);
       position: sticky;
       top: 0;
       z-index: 1000;
       padding: 12px 0;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
     }
 
     .brand-logo {
@@ -78,54 +59,63 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--niceso-red), var(--niceso-dark-red));
+      background: linear-gradient(135deg, var(--niceso-red), var(--niceso-red-dark));
       color: #ffffff;
       font-weight: 800;
       font-size: 1.15rem;
       letter-spacing: -0.5px;
-      box-shadow: 0 4px 12px rgba(192, 0, 0, 0.35);
-      overflow: hidden;
-    }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
     }
 
     .brand-text h1 {
       font-size: 0.98rem;
       font-weight: 800;
       margin: 0;
-      color: #ffffff;
+      color: var(--niceso-red-dark);
       letter-spacing: -0.2px;
     }
 
     .brand-text span {
       font-size: 0.72rem;
       font-weight: 600;
-      color: #cbd5e1;
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    .user-pill-dark {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
+    /* Module Switcher Tabs */
+    .module-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
     }
 
-    .btn-logout-dark {
-      background: rgba(192, 0, 0, 0.18);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fecaca;
+    .module-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       transition: all 0.2s ease;
+      cursor: pointer;
     }
 
-    .btn-logout-dark:hover {
-      background: var(--niceso-red);
-      border-color: var(--niceso-red);
-      color: #ffffff;
+    .module-tab-btn:hover {
+      color: var(--niceso-red);
+    }
+
+    .module-tab-btn.active {
+      background: #ffffff;
+      color: var(--niceso-red-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
     /* Main Container Card */
@@ -133,13 +123,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 10px 30px rgba(15, 23, 42, 0.04);
       overflow: hidden;
     }
 
     .card-header-custom {
-      padding: 20px 26px;
-      background: var(--surface);
+      padding: 22px 28px;
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -148,51 +138,41 @@
       gap: 12px;
     }
 
-    .card-title-niceso {
-      color: var(--slate-900);
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-
     .card-body-custom {
-      padding: 24px 26px;
+      padding: 28px;
     }
 
     /* Section Headers */
     .metric-section {
-      margin-bottom: 22px;
-      background: var(--surface);
+      margin-bottom: 24px;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px 22px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      scroll-margin-top: 86px;
+      transition: all 0.2s ease;
     }
 
     .metric-section:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      border-color: var(--niceso-red-border);
     }
 
     .section-title {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--niceso-red);
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.8px;
       display: flex;
       align-items: center;
       gap: 8px;
       margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
     }
 
     /* Form Fields */
     .form-label-pro {
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--slate-800);
+      color: var(--text-secondary);
       margin-bottom: 6px;
       display: flex;
       align-items: center;
@@ -217,6 +197,31 @@
       background-color: #ffffff;
     }
 
+    /* KPI Summary Cards */
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      height: 100%;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
     /* Interactive Rating Buttons (Skala 1 - 5) */
     .rating-group {
       display: grid;
@@ -227,10 +232,10 @@
     .rating-btn {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      color: var(--slate-800);
-      font-size: 0.86rem;
+      color: #334155;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 9px 4px;
+      padding: 8px 4px;
       border-radius: 8px;
       cursor: pointer;
       text-align: center;
@@ -245,20 +250,19 @@
     }
 
     .rating-btn.active {
-      background: linear-gradient(135deg, var(--niceso-red), var(--niceso-dark-red));
-      border-color: var(--niceso-dark-red);
+      background: var(--niceso-red);
+      border-color: var(--niceso-red);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(192, 0, 0, 0.3);
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.35);
     }
 
     /* Filter Panel */
     .filter-panel {
-      background: #f1f5f9;
+      background: #fff7f7;
       border-radius: 12px;
       padding: 16px 20px;
       margin-bottom: 24px;
-      border: 1px solid var(--border);
-      scroll-margin-top: 86px;
+      border: 1px solid var(--niceso-red-border);
     }
 
     /* Store Info Capsule */
@@ -266,22 +270,32 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
+      background: var(--niceso-red-light);
+      border: 1px solid var(--niceso-red-border);
       padding: 6px 14px;
       border-radius: 20px;
-      color: #ffffff;
-      font-size: 0.84rem;
+      color: var(--niceso-red-dark);
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
-    .store-badge-capsule i {
-      color: #f87171;
+    /* Shrinkage Ratio Pill */
+    .ratio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
+    .ratio-safe { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .ratio-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .ratio-danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
     /* Buttons */
     .btn-submit-pro {
-      background: linear-gradient(135deg, var(--niceso-red), var(--niceso-dark-red));
+      background: linear-gradient(135deg, var(--niceso-red), var(--niceso-red-dark));
       border: none;
       color: #ffffff;
       font-weight: 600;
@@ -291,13 +305,12 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(192, 0, 0, 0.28);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
       transition: all 0.2s ease;
     }
 
     .btn-submit-pro:hover {
-      background: linear-gradient(135deg, var(--niceso-dark-red), #7f1d1d);
-      box-shadow: 0 6px 18px rgba(192, 0, 0, 0.38);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
       transform: translateY(-1px);
       color: #ffffff;
     }
@@ -308,37 +321,31 @@
       box-shadow: none;
     }
 
-    .form-check-input:checked {
-      background-color: var(--niceso-red);
-      border-color: var(--niceso-red);
-    }
-
     /* Login View */
     .login-wrapper {
       max-width: 440px;
-      margin: 64px auto;
+      margin: 70px auto;
     }
 
     .login-icon-box {
       width: 64px;
       height: 64px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
-      color: #ffffff;
-      border-bottom: 3px solid var(--niceso-red);
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--niceso-red-light), #ffe4e6);
+      color: var(--niceso-red);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.7rem;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.12);
     }
 
     /* Auto Login Overlay Loading */
     #autoLoginOverlay {
       position: fixed;
       inset: 0;
-      background: var(--slate-900);
+      background: #ffffff;
       z-index: 2000;
       display: flex;
       flex-direction: column;
@@ -346,80 +353,20 @@
       justify-content: center;
     }
 
-    .spinner-niceso {
-      color: var(--niceso-red);
+    .table-pro th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      background: #f8fafc;
+      border-bottom: 2px solid var(--border);
+      padding: 12px 14px;
     }
 
-    /* ================= FLOATING BOTTOM BUBBLE NAV ================= */
-    .bubble-nav-wrapper {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1050;
-      width: max-content;
-      max-width: calc(100vw - 24px);
-    }
-
-    .bubble-nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 8px;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .bubble-btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-
-    .bubble-btn i {
-      font-size: 1.05rem;
-      line-height: 1;
-    }
-
-    .bubble-btn:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .bubble-btn.active {
-      background: linear-gradient(135deg, var(--niceso-red), var(--niceso-dark-red));
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(192, 0, 0, 0.45);
-    }
-
-    @media (max-width: 576px) {
-      .card-body-custom {
-        padding: 18px 16px;
-      }
-      .bubble-btn {
-        padding: 7px 10px;
-        font-size: 0.64rem;
-      }
-      .bubble-btn i {
-        font-size: 1rem;
-      }
+    .table-pro td {
+      font-size: 0.88rem;
+      vertical-align: middle;
+      padding: 12px 14px;
     }
   </style>
 </head>
@@ -427,32 +374,28 @@
 
   <!-- OVERLAY DETEKSI AUTO-LOGIN -->
   <div id="autoLoginOverlay">
-    <div class="brand-logo mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">
-      <img src="./Penilaian%20Barat%203%20Badge.webp" alt="NICESO" onerror="this.remove(); this.parentElement.textContent='N';">
-    </div>
-    <div class="spinner-border spinner-niceso mb-2" role="status" style="width: 2.2rem; height: 2.2rem;"></div>
-    <div class="text-light small fw-semibold opacity-75" id="autoLoginMsg">Menyiapkan dashboard...</div>
+    <div class="brand-logo mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">N</div>
+    <div class="spinner-border text-danger mb-2" role="status" style="width: 2.2rem; height: 2.2rem;"></div>
+    <div class="text-secondary small fw-semibold" id="autoLoginMsg">Menyiapkan dashboard...</div>
   </div>
 
   <!-- TOPBAR -->
   <header class="top-navbar">
     <div class="container d-flex justify-content-between align-items-center">
       <div class="d-flex align-items-center gap-3">
-        <div class="brand-logo">
-          <img src="./Penilaian%20Barat%203%20Badge.webp" alt="NICESO" onerror="this.remove(); this.parentElement.textContent='N';">
-        </div>
+        <div class="brand-logo">N</div>
         <div class="brand-text">
           <h1>NICESO INDONESIA</h1>
           <span>Portal Monitoring & Evaluasi Toko • Barat 3</span>
         </div>
       </div>
-      
-      <div id="userPanel" class="d-none align-items-center gap-2 gap-md-3">
-        <div class="d-flex align-items-center gap-2 px-3 py-1 rounded-pill user-pill-dark">
-          <i class="bi bi-person-fill-check" style="color: #f87171;"></i>
-          <span id="displaySpvName" class="fw-semibold small">Supervisor</span>
+
+      <div id="userPanel" class="d-none align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 bg-light px-3 py-1 rounded-pill border">
+          <i class="bi bi-person-fill-check text-danger"></i>
+          <span id="displaySpvName" class="fw-semibold small text-dark">Supervisor</span>
         </div>
-        <button class="btn btn-sm rounded-pill px-3 fw-semibold btn-logout-dark" onclick="logout()">
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-semibold" onclick="logout()">
           <i class="bi bi-box-arrow-right me-1"></i>Keluar
         </button>
       </div>
@@ -468,8 +411,8 @@
           <div class="login-icon-box">
             <i class="bi bi-shield-lock-fill"></i>
           </div>
-          <h4 class="fw-bold mb-1" style="color: var(--slate-900);">Akses Supervisor</h4>
-          <p class="text-muted small mb-4">Masuk untuk mengisi lembar evaluasi bulanan toko binaan</p>
+          <h4 class="fw-bold mb-1">Akses Supervisor</h4>
+          <p class="text-muted small mb-4">Masuk untuk input Omzet, Shrinkage & Evaluasi Bulanan</p>
         </div>
 
         <form id="loginForm" onsubmit="handleLogin(event)">
@@ -479,7 +422,7 @@
               <option value="" disabled selected>Memuat daftar supervisor...</option>
             </select>
           </div>
-          
+
           <div class="mb-3">
             <label class="form-label-pro">Kata Sandi Akun</label>
             <div class="input-group">
@@ -507,13 +450,199 @@
       </div>
     </div>
 
-    <!-- ================= DASHBOARD FORMULIR ================= -->
+    <!-- ================= DASHBOARD UTAMA ================= -->
     <div id="appSection" class="d-none">
-      <div class="dashboard-card">
-        
+
+      <!-- NAVIGASI MODUL -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div class="module-tabs">
+          <button type="button" class="module-tab-btn active" id="tabBtnShrinkage" onclick="switchModule('shrinkage')">
+            <i class="bi bi-graph-up-arrow"></i> Input Omzet & Shrinkage
+          </button>
+          <button type="button" class="module-tab-btn" id="tabBtnEvaluasi" onclick="switchModule('evaluasi')">
+            <i class="bi bi-clipboard2-check"></i> Evaluasi Bulanan
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- MODUL 1: INPUT OMZET & SHRINKAGE (Default Active)         -->
+      <!-- ========================================================= -->
+      <div id="moduleShrinkage" class="dashboard-card">
         <div class="card-header-custom">
           <div>
-            <h5 class="card-title-niceso mb-0">Formulir Evaluasi Kinerja Bulanan</h5>
+            <h5 class="fw-bold mb-0 text-danger">Input Omzet & Shrinkage Toko</h5>
+            <small class="text-muted">Pencatatan data Omzet dan Shrinkage bulanan per toko binaan</small>
+          </div>
+          <div id="shStatusPill" class="d-none">
+            <div class="store-badge-capsule">
+              <i class="bi bi-shop"></i>
+              <span id="shActiveStoreBadge">NICESO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body-custom">
+          <!-- Filter Tahun, Bulan & Toko -->
+          <div class="filter-panel">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-3">
+                <label class="form-label-pro">
+                  <span><i class="bi bi-calendar-event me-1 text-danger"></i> Tahun</span>
+                </label>
+                <select id="shSelectTahun" class="form-select-pro" onchange="renderShrinkageOverview()">
+                  <option value="" disabled selected>Memuat...</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label-pro">
+                  <span><i class="bi bi-calendar3 me-1 text-danger"></i> Bulan</span>
+                </label>
+                <select id="shSelectBulan" class="form-select-pro" onchange="renderShrinkageOverview()">
+                  <option value="ALL">Semua Bulan</option>
+                  <option value="Januari">Januari</option>
+                  <option value="Februari">Februari</option>
+                  <option value="Maret">Maret</option>
+                  <option value="April">April</option>
+                  <option value="Mei">Mei</option>
+                  <option value="Juni">Juni</option>
+                  <option value="Juli">Juli</option>
+                  <option value="Agustus">Agustus</option>
+                  <option value="September">September</option>
+                  <option value="Oktober">Oktober</option>
+                  <option value="November">November</option>
+                  <option value="Desember">Desember</option>
+                </select>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label-pro">
+                  <span><i class="bi bi-geo-alt me-1 text-danger"></i> Pilih Toko Binaan</span>
+                </label>
+                <select id="shSelectToko" class="form-select-pro" onchange="loadShrinkageDetail()">
+                  <option value="" disabled selected>-- Pilih Toko --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Summary Area SPV pada Filter Terpilih -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="kpi-card">
+                <div class="kpi-label">Total Omzet Area</div>
+                <div class="kpi-value text-dark" id="kpiTotalOmzet">Rp 0</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="kpi-card">
+                <div class="kpi-label">Total Shrinkage Area</div>
+                <div class="kpi-value text-danger" id="kpiTotalShrinkage">Rp 0</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="kpi-card">
+                <div class="kpi-label">Rata-rata % Shrinkage</div>
+                <div class="kpi-value" id="kpiAvgPct">0,00%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Input Omzet & Shrinkage -->
+          <form id="shrinkageForm" onsubmit="handleSaveShrinkage(event)" class="d-none mb-4">
+            <input type="hidden" id="shRowIndex">
+            <input type="hidden" id="shTokoName">
+            <input type="hidden" id="shItemTahun">
+            <input type="hidden" id="shItemBulan">
+            <input type="hidden" id="shOriginalOmzet">
+            <input type="hidden" id="shHasFormula">
+
+            <div class="metric-section">
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <div class="section-title mb-0">
+                  <i class="bi bi-cash-stack"></i> Input Data Penjualan & Shrinkage
+                </div>
+                <div id="shRatioBadge" class="ratio-pill ratio-safe">
+                  % Shrinkage: 0,00%
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label-pro">
+                    <span>Omzet Toko (Rp)</span>
+                    <span id="shOmzetFormulaTag" class="badge bg-info-subtle text-info-emphasis d-none">
+                      <i class="bi bi-link-45deg"></i> Terhubung Rekap Bulanan
+                    </span>
+                  </label>
+                  <input type="number" step="1" min="0" id="inOmzet" class="form-control-pro" placeholder="Contoh: 250000000" oninput="updateShrinkagePreview()">
+                  <div class="d-flex justify-content-between mt-1">
+                    <small class="text-muted" id="previewOmzet">Rp 0</small>
+                    <small class="text-muted fst-italic" id="shOmzetHint"></small>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label-pro">
+                    <span>Nominal Shrinkage (Rp)</span>
+                  </label>
+                  <input type="number" step="1" min="0" id="inShrinkage" class="form-control-pro" placeholder="0" required oninput="updateShrinkagePreview()">
+                  <div class="mt-1">
+                    <small class="text-muted" id="previewShrinkage">Rp 0</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="shSaveAlert" class="alert d-none py-3 px-4 border-0 rounded-3 mb-4"></div>
+
+            <div class="d-flex justify-content-end align-items-center gap-3">
+              <button type="button" class="btn btn-light px-4 py-2 rounded-3 text-secondary fw-semibold border" onclick="loadShrinkageDetail()">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+              </button>
+              <button type="submit" id="btnSaveShrinkage" class="btn btn-submit-pro">
+                <i class="bi bi-check-circle-fill"></i>
+                <span id="btnSaveShrinkageText">Simpan Omzet & Shrinkage</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Tabel Rekap Status Toko -->
+          <div class="metric-section mb-0">
+            <div class="section-title">
+              <i class="bi bi-table"></i> Rekap Status Toko Binaan (<span id="rekapPeriodeLabel">-</span>)
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover table-pro mb-0">
+                <thead>
+                  <tr>
+                    <th>Toko</th>
+                    <th>Lokasi</th>
+                    <th>Periode</th>
+                    <th class="text-end">Omzet</th>
+                    <th class="text-end">Shrinkage</th>
+                    <th class="text-end">% Shrinkage</th>
+                    <th class="text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="shRekapTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center text-muted py-4">Memuat data toko...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- MODUL 2: EVALUASI BULANAN (Lazy Loaded)                   -->
+      <!-- ========================================================= -->
+      <div id="moduleEvaluasi" class="dashboard-card d-none">
+        <div class="card-header-custom">
+          <div>
+            <h5 class="fw-bold mb-0 text-danger">Formulir Evaluasi Kinerja Bulanan</h5>
             <small class="text-muted">Isian data operasional toko binaan sesuai periode evaluasi</small>
           </div>
           <div id="statusStorePill" class="d-none">
@@ -525,21 +654,20 @@
         </div>
 
         <div class="card-body-custom">
-          
           <!-- Filter Periode & Pemilihan Toko -->
-          <div id="secFilter" class="filter-panel">
+          <div class="filter-panel">
             <div class="row g-3 align-items-center">
               <div class="col-md-6">
                 <label class="form-label-pro">
-                  <span><i class="bi bi-calendar3 me-1" style="color: var(--niceso-red);"></i> Periode Penilaian</span>
+                  <span><i class="bi bi-calendar3 me-1 text-danger"></i> Periode Penilaian</span>
                 </label>
                 <select id="selectPeriode" class="form-select-pro" onchange="renderStoreList()">
-                  <option value="" disabled selected>Pilih Periode</option>
+                  <option value="" disabled selected>Memuat periode...</option>
                 </select>
               </div>
               <div class="col-md-6">
                 <label class="form-label-pro">
-                  <span><i class="bi bi-geo-alt me-1" style="color: var(--niceso-red);"></i> Pilih Toko Binaan</span>
+                  <span><i class="bi bi-geo-alt me-1 text-danger"></i> Pilih Toko Binaan</span>
                 </label>
                 <select id="selectToko" class="form-select-pro" onchange="loadStoreDetail()">
                   <option value="" disabled selected>Pilih periode terlebih dahulu</option>
@@ -555,7 +683,7 @@
             <input type="hidden" id="formKodeToko">
 
             <!-- SEKSI 1: KEHADIRAN (Kolom E - F) -->
-            <div id="secKehadiran" class="metric-section">
+            <div class="metric-section">
               <div class="section-title">
                 <i class="bi bi-people-fill"></i> 1. Kedisiplinan & Kehadiran Karyawan (Kolom E - F)
               </div>
@@ -572,7 +700,7 @@
             </div>
 
             <!-- SEKSI 2: KELUHAN & KEPUASAN (Kolom G - I) -->
-            <div id="secKeluhan" class="metric-section">
+            <div class="metric-section">
               <div class="section-title">
                 <i class="bi bi-chat-heart-fill"></i> 2. Kepuasan & Keluhan Pelanggan (Kolom G - I)
               </div>
@@ -600,12 +728,11 @@
             </div>
 
             <!-- SEKSI 3: DISPLAY & FISIK TOKO (Kolom J - N) -->
-            <div id="secDisplay" class="metric-section">
+            <div class="metric-section">
               <div class="section-title">
                 <i class="bi bi-stars"></i> 3. Evaluasi Foto Display & Fisik Toko (Kolom J - N)
               </div>
               <div class="row g-3">
-                <!-- J: Planogram -->
                 <div class="col-md-6">
                   <label class="form-label-pro">Kesesuaian Planogram (Kolom J)</label>
                   <div class="rating-group" data-target="inPlanogram">
@@ -618,7 +745,6 @@
                   <input type="hidden" id="inPlanogram">
                 </div>
 
-                <!-- K: Kerapihan Display -->
                 <div class="col-md-6">
                   <label class="form-label-pro">Kerapihan & Kepadatan Display (Kolom K)</label>
                   <div class="rating-group" data-target="inKerapihanDisplay">
@@ -631,7 +757,6 @@
                   <input type="hidden" id="inKerapihanDisplay">
                 </div>
 
-                <!-- L: Kebersihan Toko -->
                 <div class="col-md-4">
                   <label class="form-label-pro">Kebersihan Toko (Kolom L)</label>
                   <div class="rating-group" data-target="inKebersihanToko">
@@ -644,7 +769,6 @@
                   <input type="hidden" id="inKebersihanToko">
                 </div>
 
-                <!-- M: Kondisi Fisik -->
                 <div class="col-md-4">
                   <label class="form-label-pro">Kondisi Fisik Toko (Kolom M)</label>
                   <div class="rating-group" data-target="inKondisiFisik">
@@ -657,7 +781,6 @@
                   <input type="hidden" id="inKondisiFisik">
                 </div>
 
-                <!-- N: Grooming -->
                 <div class="col-md-4">
                   <label class="form-label-pro">Grooming & Seragam (Kolom N)</label>
                   <div class="rating-group" data-target="inGrooming">
@@ -673,17 +796,15 @@
             </div>
 
             <!-- SEKSI 4: CATATAN (Kolom O) -->
-            <div id="secCatatan" class="metric-section">
+            <div class="metric-section">
               <div class="section-title">
                 <i class="bi bi-card-text"></i> 4. Catatan Khusus & Rekomendasi (Kolom O)
               </div>
               <textarea id="inCatatan" class="form-control-pro" rows="3" placeholder="Tuliskan catatan evaluasi atau temuan khusus untuk toko ini jika ada..."></textarea>
             </div>
 
-            <!-- Status Alert Box -->
             <div id="saveAlert" class="alert d-none py-3 px-4 border-0 rounded-3 mb-4"></div>
 
-            <!-- Action Buttons -->
             <div class="d-flex justify-content-end align-items-center gap-3 pt-2">
               <button type="button" class="btn btn-light px-4 py-2 rounded-3 text-secondary fw-semibold border" onclick="loadStoreDetail()">
                 <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Nilai
@@ -693,49 +814,30 @@
                 <span id="btnSaveText">Kirim Laporan Bulanan</span>
               </button>
             </div>
-
           </form>
-
         </div>
       </div>
-    </div>
 
+    </div>
   </main>
 
-  <!-- FLOATING BUBBLE NAVIGASI BAWAH (TETAP ADA SAAT DIGULIR) -->
-  <nav id="floatingBubbleNav" class="bubble-nav-wrapper d-none" aria-label="Navigasi Cepat Formulir">
-    <div class="bubble-nav">
-      <button type="button" class="bubble-btn active" data-target="secFilter" onclick="scrollToSection('secFilter', this)">
-        <i class="bi bi-shop"></i>
-        <span>Toko</span>
-      </button>
-      <button type="button" class="bubble-btn" data-target="secKehadiran" onclick="scrollToSection('secKehadiran', this)">
-        <i class="bi bi-people-fill"></i>
-        <span>Absen</span>
-      </button>
-      <button type="button" class="bubble-btn" data-target="secKeluhan" onclick="scrollToSection('secKeluhan', this)">
-        <i class="bi bi-chat-heart-fill"></i>
-        <span>Keluhan</span>
-      </button>
-      <button type="button" class="bubble-btn" data-target="secDisplay" onclick="scrollToSection('secDisplay', this)">
-        <i class="bi bi-stars"></i>
-        <span>Display</span>
-      </button>
-      <button type="button" class="bubble-btn" data-target="secCatatan" onclick="scrollToSection('secCatatan', this)">
-        <i class="bi bi-send-check-fill"></i>
-        <span>Kirim</span>
-      </button>
-    </div>
-  </nav>
-
   <script>
-    // Pastikan URL ini sesuai dengan URL Web App Apps Script terbaru Anda
+    // URL Web App Google Apps Script Anda
     const API_URL = 'https://script.google.com/macros/s/AKfycbwjwUA23sjFPyGrZ9PJCBw-VdXzXIb1PXcjVXalKgxXa5mJTazW2vs1EKSHk4H-9EsI/exec';
 
     const STORAGE_KEY = 'NICESO_SPV_AUTH';
     let loggedInSpv = '';
+    let isEvaluasiLoaded = false;
     let appDataCache = {};
+    let shrinkageDataCache = { years: [], items: [] };
+    let filteredShrinkageItems = [];
 
+    const MONTH_NAMES = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    // Helper komunikasi ke doPost Apps Script via fetch
     async function callApi(action, payload = {}) {
       const response = await fetch(API_URL, {
         method: 'POST',
@@ -744,14 +846,14 @@
         },
         body: JSON.stringify({ action, ...payload })
       });
-
       if (!response.ok) {
-        throw new Error('Koneksi ke server gagal (' + response.status + ')');
+        throw new Error('Koneksi ke server gagal (HTTP ' + response.status + ')');
       }
       return await response.json();
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+      // Inisialisasi Rating Selector
       document.querySelectorAll('.rating-group').forEach(group => {
         const targetId = group.getAttribute('data-target');
         group.querySelectorAll('.rating-btn').forEach(btn => {
@@ -763,68 +865,65 @@
         });
       });
 
-      // Sinkronkan status aktif bubble nav saat halaman digulir
-      window.addEventListener('scroll', updateActiveBubbleOnScroll, { passive: true });
+      // Default bulan berjalan pada filter Shrinkage
+      const now = new Date();
+      document.getElementById('shSelectBulan').value = MONTH_NAMES[now.getMonth()];
 
       checkAutoLogin();
     });
 
-    function scrollToSection(sectionId, btnEl) {
-      const target = document.getElementById(sectionId);
-      if (!target || target.offsetParent === null) {
-        const filterEl = document.getElementById('secFilter');
-        if (filterEl) filterEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-
-      document.querySelectorAll('#floatingBubbleNav .bubble-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(Number(num) || 0);
     }
 
-    function updateActiveBubbleOnScroll() {
-      const nav = document.getElementById('floatingBubbleNav');
-      if (nav.classList.contains('d-none')) return;
+    function switchModule(moduleName) {
+      const btnSh = document.getElementById('tabBtnShrinkage');
+      const btnEv = document.getElementById('tabBtnEvaluasi');
+      const modSh = document.getElementById('moduleShrinkage');
+      const modEv = document.getElementById('moduleEvaluasi');
 
-      const sectionIds = ['secFilter', 'secKehadiran', 'secKeluhan', 'secDisplay', 'secCatatan'];
-      let currentId = 'secFilter';
+      if (moduleName === 'shrinkage') {
+        btnSh.classList.add('active');
+        btnEv.classList.remove('active');
+        modSh.classList.remove('d-none');
+        modEv.classList.add('d-none');
+      } else {
+        btnEv.classList.add('active');
+        btnSh.classList.remove('active');
+        modEv.classList.remove('d-none');
+        modSh.classList.add('d-none');
 
-      sectionIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.offsetParent !== null) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 160) {
-            currentId = id;
-          }
+        // Lazy load modul Evaluasi hanya saat tab dibuka
+        if (!isEvaluasiLoaded && loggedInSpv) {
+          fetchStoreData();
+          isEvaluasiLoaded = true;
         }
-      });
-
-      document.querySelectorAll('#floatingBubbleNav .bubble-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-target') === currentId);
-      });
+      }
     }
 
-    function checkAutoLogin() {
+    // ==================== AUTH ====================
+    async function checkAutoLogin() {
       const savedAuth = localStorage.getItem(STORAGE_KEY);
       if (savedAuth) {
         try {
           const authData = JSON.parse(savedAuth);
           document.getElementById('autoLoginMsg').textContent = 'Memverifikasi sesi otomatis ' + authData.spvName + '...';
-          
-          callApi('verifyLogin', { spvName: authData.spvName, password: authData.password })
-            .then(function(res) {
-              if (res && res.success) {
-                loginSuccess(res.spvName);
-              } else {
-                localStorage.removeItem(STORAGE_KEY);
-                showLoginForm();
-              }
-            })
-            .catch(function() {
-              showLoginForm();
-            });
-          return;
-        } catch(e) {
+          const res = await callApi('verifyLogin', {
+            spvName: authData.spvName,
+            password: authData.password
+          });
+          if (res.success) {
+            loginSuccess(res.spvName, res.shrinkageData);
+            return;
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (e) {
           localStorage.removeItem(STORAGE_KEY);
         }
       }
@@ -834,38 +933,22 @@
     function showLoginForm() {
       document.getElementById('autoLoginOverlay').classList.add('d-none');
       document.getElementById('loginSection').classList.remove('d-none');
-      document.getElementById('floatingBubbleNav').classList.add('d-none');
       loadSpvDropdown();
     }
 
-    function loadSpvDropdown() {
+    async function loadSpvDropdown() {
       const select = document.getElementById('loginSpv');
-      callApi('getSpvList')
-        .then(function(spvList) {
-          if (!Array.isArray(spvList)) {
-            throw new Error(spvList && spvList.message ? spvList.message : 'Respon server tidak valid');
-          }
-          select.innerHTML = '<option value="" disabled selected>-- Pilih Supervisor --</option>';
-          spvList.forEach(function(spv) {
-            select.innerHTML += `<option value="${spv}">${spv}</option>`;
-          });
-        })
-        .catch(function(err) {
-          select.innerHTML = `<option value="" disabled selected>Gagal memuat daftar (${err.message})</option>`;
+      try {
+        const spvList = await callApi('getSpvList');
+        let html = '<option value="" disabled selected>-- Pilih Supervisor --</option>';
+        spvList.forEach(function(spv) {
+          html += `<option value="${spv}">${spv}</option>`;
         });
-    }
-
-    function setRatingValue(targetId, val) {
-      document.getElementById(targetId).value = val || '';
-      const group = document.querySelector(`.rating-group[data-target="${targetId}"]`);
-      if (group) {
-        group.querySelectorAll('.rating-btn').forEach(btn => {
-          if (btn.getAttribute('data-val') == val) {
-            btn.classList.add('active');
-          } else {
-            btn.classList.remove('active');
-          }
-        });
+        select.innerHTML = html;
+      } catch (err) {
+        const errBox = document.getElementById('loginError');
+        errBox.textContent = err.message;
+        errBox.classList.remove('d-none');
       }
     }
 
@@ -881,7 +964,7 @@
       }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const spv = document.getElementById('loginSpv').value;
       const pass = document.getElementById('loginPassword').value;
@@ -893,88 +976,333 @@
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Memverifikasi...';
 
-      callApi('verifyLogin', { spvName: spv, password: pass })
-        .then(function(res) {
-          btn.disabled = false;
-          btn.innerHTML = '<span>Masuk ke Dashboard</span> <i class="bi bi-arrow-right ms-1"></i>';
-          if (res && res.success) {
-            if (remember) {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify({ spvName: spv, password: pass }));
-            } else {
-              localStorage.removeItem(STORAGE_KEY);
-            }
-            loginSuccess(res.spvName);
+      try {
+        const res = await callApi('verifyLogin', { spvName: spv, password: pass });
+        if (res.success) {
+          if (remember) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ spvName: spv, password: pass }));
           } else {
-            errBox.textContent = (res && res.message) ? res.message : 'Login gagal.';
-            errBox.classList.remove('d-none');
+            localStorage.removeItem(STORAGE_KEY);
           }
-        })
-        .catch(function(err) {
-          btn.disabled = false;
-          btn.innerHTML = '<span>Masuk ke Dashboard</span> <i class="bi bi-arrow-right ms-1"></i>';
-          errBox.textContent = 'Gagal terhubung ke server: ' + err.message;
+          loginSuccess(res.spvName, res.shrinkageData);
+        } else {
+          errBox.textContent = res.message;
           errBox.classList.remove('d-none');
-        });
+        }
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('d-none');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Masuk ke Dashboard</span> <i class="bi bi-arrow-right ms-1"></i>';
+      }
     }
 
-    function loginSuccess(spvName) {
+    function loginSuccess(spvName, initialShrinkageData) {
       loggedInSpv = spvName;
+      isEvaluasiLoaded = false;
       document.getElementById('autoLoginOverlay').classList.add('d-none');
       document.getElementById('loginSection').classList.add('d-none');
       document.getElementById('appSection').classList.remove('d-none');
       document.getElementById('userPanel').classList.remove('d-none');
       document.getElementById('userPanel').classList.add('d-flex');
-      document.getElementById('floatingBubbleNav').classList.remove('d-none');
       document.getElementById('displaySpvName').textContent = loggedInSpv;
-      fetchStoreData();
+
+      if (initialShrinkageData) {
+        applyShrinkageData(initialShrinkageData, false);
+      } else {
+        fetchShrinkageData(false);
+      }
     }
 
-    function fetchStoreData(keepSelection = false) {
-      const prevPeriode = keepSelection ? document.getElementById('selectPeriode').value : '';
-      const prevTokoIdx = keepSelection ? document.getElementById('selectToko').value : '';
-
-      callApi('getSpvData', { spvName: loggedInSpv })
-        .then(function(res) {
-          if (!res || !Array.isArray(res.periods)) {
-            throw new Error(res && res.message ? res.message : 'Format data server tidak valid.');
-          }
-          appDataCache = res;
-          const selectP = document.getElementById('selectPeriode');
-          selectP.innerHTML = '<option value="" disabled selected>-- Pilih Periode --</option>';
-          res.periods.forEach(function(p) {
-            selectP.innerHTML += `<option value="${p}">${p}</option>`;
-          });
-
-          if (keepSelection && prevPeriode && res.periods.includes(prevPeriode)) {
-            selectP.value = prevPeriode;
-            renderStoreList(true);
-            const selectT = document.getElementById('selectToko');
-            if (prevTokoIdx !== '' && selectT.querySelector(`option[value="${prevTokoIdx}"]`)) {
-              selectT.value = prevTokoIdx;
-            }
-          } else if (res.periods.length === 1) {
-            selectP.value = res.periods[0];
-            renderStoreList();
-          }
-        })
-        .catch(function(err) {
-          alert('Gagal memuat data toko: ' + err.message);
-        });
+    function logout() {
+      localStorage.removeItem(STORAGE_KEY);
+      loggedInSpv = '';
+      isEvaluasiLoaded = false;
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('appSection').classList.add('d-none');
+      document.getElementById('userPanel').classList.add('d-none');
+      document.getElementById('userPanel').classList.remove('d-flex');
+      showLoginForm();
     }
 
-    function renderStoreList(keepFormVisible = false) {
-      const periode = document.getElementById('selectPeriode').value;
-      const selectT = document.getElementById('selectToko');
-      if (!keepFormVisible) {
-        document.getElementById('storeInputForm').classList.add('d-none');
-        document.getElementById('statusStorePill').classList.add('d-none');
+    // ==================== MODUL OMZET & SHRINKAGE ====================
+    async function fetchShrinkageData(preserveSelection) {
+      try {
+        const res = await callApi('getShrinkageData', { spvName: loggedInSpv });
+        applyShrinkageData(res, preserveSelection);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function applyShrinkageData(res, preserveSelection) {
+      const prevTahun = document.getElementById('shSelectTahun').value;
+      const prevTokoIdx = document.getElementById('shSelectToko').value;
+
+      shrinkageDataCache = res || { years: [], items: [] };
+      const selTahun = document.getElementById('shSelectTahun');
+
+      if (shrinkageDataCache.years.length === 0) {
+        selTahun.innerHTML = '<option value="" disabled selected>Data tidak ditemukan</option>';
+        return;
       }
 
-      const stores = appDataCache.storeMap[periode] || [];
-      selectT.innerHTML = '<option value="" disabled selected>-- Pilih Toko Binaan --</option>';
-      stores.forEach(function(item, idx) {
-        selectT.innerHTML += `<option value="${idx}">${item.kodeToko}</option>`;
+      // Tampilkan semua tahun yang ada di sheet + opsi Semua Tahun
+      let tahunHtml = '<option value="ALL">Semua Tahun</option>';
+      shrinkageDataCache.years.forEach(function(yr) {
+        tahunHtml += `<option value="${yr}">${yr}</option>`;
       });
+      selTahun.innerHTML = tahunHtml;
+
+      if (preserveSelection && prevTahun && (prevTahun === 'ALL' || shrinkageDataCache.years.includes(prevTahun))) {
+        selTahun.value = prevTahun;
+      } else {
+        selTahun.value = shrinkageDataCache.years[0];
+      }
+
+      renderShrinkageOverview(preserveSelection ? prevTokoIdx : null);
+    }
+
+    function renderShrinkageOverview(restoreTokoIdx) {
+      const tahun = document.getElementById('shSelectTahun').value;
+      const bulan = document.getElementById('shSelectBulan').value;
+
+      const labelTahun = tahun === 'ALL' ? 'Semua Tahun' : tahun;
+      const labelBulan = bulan === 'ALL' ? 'Semua Bulan' : bulan;
+      document.getElementById('rekapPeriodeLabel').textContent = `${labelBulan} • ${labelTahun}`;
+
+      document.getElementById('shrinkageForm').classList.add('d-none');
+      document.getElementById('shStatusPill').classList.add('d-none');
+
+      filteredShrinkageItems = shrinkageDataCache.items.filter(function(item) {
+        const matchTahun = (tahun === 'ALL') || (item.tahun === tahun);
+        const matchBulan = (bulan === 'ALL') || (item.bulan.toLowerCase() === bulan.toLowerCase());
+        return matchTahun && matchBulan;
+      });
+
+      filteredShrinkageItems.sort(function(a, b) {
+        if (a.toko !== b.toko) return a.toko.localeCompare(b.toko);
+        if (a.tahun !== b.tahun) return b.tahun.localeCompare(a.tahun);
+        return MONTH_NAMES.indexOf(a.bulan) - MONTH_NAMES.indexOf(b.bulan);
+      });
+
+      let tokoOptHtml = '<option value="" disabled selected>-- Pilih Toko Binaan --</option>';
+      let rowsHtml = '';
+      let totalOmzet = 0;
+      let totalShrinkage = 0;
+
+      if (filteredShrinkageItems.length === 0) {
+        rowsHtml = '<tr><td colspan="7" class="text-center text-muted py-4">Tidak ada data toko untuk periode ini.</td></tr>';
+      } else {
+        filteredShrinkageItems.forEach(function(item, idx) {
+          totalOmzet += Number(item.omzet) || 0;
+          totalShrinkage += Number(item.shrinkage) || 0;
+
+          const periodeText = `${item.bulan} ${item.tahun}`;
+          tokoOptHtml += `<option value="${idx}">${item.toko} — ${item.lokasi} (${periodeText})</option>`;
+
+          const pct = item.omzet > 0 ? ((item.shrinkage / item.omzet) * 100) : 0;
+          let badgeClass = 'bg-success-subtle text-success-emphasis';
+          if (pct > 1) badgeClass = 'bg-danger-subtle text-danger-emphasis';
+          else if (pct > 0.5) badgeClass = 'bg-warning-subtle text-warning-emphasis';
+
+          rowsHtml += `
+            <tr>
+              <td class="fw-bold">${item.toko}</td>
+              <td class="text-secondary">${item.lokasi}</td>
+              <td class="text-secondary">${periodeText}</td>
+              <td class="text-end fw-semibold">${formatRupiah(item.omzet)}</td>
+              <td class="text-end fw-semibold text-danger">${formatRupiah(item.shrinkage)}</td>
+              <td class="text-end">
+                <span class="badge ${badgeClass} px-2 py-1">${pct.toFixed(2).replace('.', ',')}%</span>
+              </td>
+              <td class="text-center">
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold" onclick="selectStoreFromTable(${idx})">
+                  <i class="bi bi-pencil-square me-1"></i>Input
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      document.getElementById('shSelectToko').innerHTML = tokoOptHtml;
+      document.getElementById('shRekapTableBody').innerHTML = rowsHtml;
+
+      const avgPct = totalOmzet > 0 ? ((totalShrinkage / totalOmzet) * 100) : 0;
+      document.getElementById('kpiTotalOmzet').textContent = formatRupiah(totalOmzet);
+      document.getElementById('kpiTotalShrinkage').textContent = formatRupiah(totalShrinkage);
+      document.getElementById('kpiAvgPct').textContent = avgPct.toFixed(2).replace('.', ',') + '%';
+
+      if (restoreTokoIdx !== null && restoreTokoIdx !== undefined && restoreTokoIdx !== '' && filteredShrinkageItems[restoreTokoIdx]) {
+        document.getElementById('shSelectToko').value = restoreTokoIdx;
+        loadShrinkageDetail();
+      }
+    }
+
+    function selectStoreFromTable(idx) {
+      document.getElementById('shSelectToko').value = idx;
+      loadShrinkageDetail();
+      document.getElementById('shrinkageForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function loadShrinkageDetail() {
+      const idx = document.getElementById('shSelectToko').value;
+      if (idx === '' || !filteredShrinkageItems[idx]) return;
+
+      const item = filteredShrinkageItems[idx];
+      document.getElementById('shRowIndex').value = item.rowIndex;
+      document.getElementById('shTokoName').value = item.toko;
+      document.getElementById('shItemTahun').value = item.tahun;
+      document.getElementById('shItemBulan').value = item.bulan;
+      document.getElementById('shOriginalOmzet').value = item.omzet;
+      document.getElementById('shHasFormula').value = item.hasOmzetFormula ? '1' : '0';
+
+      document.getElementById('shActiveStoreBadge').textContent = `${item.toko} (${item.bulan} ${item.tahun})`;
+      document.getElementById('shStatusPill').classList.remove('d-none');
+
+      document.getElementById('inOmzet').value = item.omzet;
+      document.getElementById('inShrinkage').value = item.shrinkage;
+
+      const formulaTag = document.getElementById('shOmzetFormulaTag');
+      const omzetHint = document.getElementById('shOmzetHint');
+      if (item.hasOmzetFormula) {
+        formulaTag.classList.remove('d-none');
+        omzetHint.textContent = 'Terisi otomatis dari Rekap Bulanan (ubah hanya jika perlu koreksi)';
+      } else {
+        formulaTag.classList.add('d-none');
+        omzetHint.textContent = '';
+      }
+
+      document.getElementById('shSaveAlert').classList.add('d-none');
+      document.getElementById('shrinkageForm').classList.remove('d-none');
+      updateShrinkagePreview();
+    }
+
+    function updateShrinkagePreview() {
+      const omzet = Number(document.getElementById('inOmzet').value) || 0;
+      const shrinkage = Number(document.getElementById('inShrinkage').value) || 0;
+
+      document.getElementById('previewOmzet').textContent = formatRupiah(omzet);
+      document.getElementById('previewShrinkage').textContent = formatRupiah(shrinkage);
+
+      const pct = omzet > 0 ? (shrinkage / omzet) * 100 : 0;
+      const badge = document.getElementById('shRatioBadge');
+      badge.textContent = `% Shrinkage: ${pct.toFixed(2).replace('.', ',')}%`;
+      badge.className = 'ratio-pill ' + (pct > 1 ? 'ratio-danger' : (pct > 0.5 ? 'ratio-warn' : 'ratio-safe'));
+    }
+
+    async function handleSaveShrinkage(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveShrinkage');
+      const btnText = document.getElementById('btnSaveShrinkageText');
+      const alertBox = document.getElementById('shSaveAlert');
+
+      const omzetInput = document.getElementById('inOmzet').value;
+      const origOmzet = document.getElementById('shOriginalOmzet').value;
+      const hasFormula = document.getElementById('shHasFormula').value === '1';
+
+      const updateOmzet = !hasFormula || (Number(omzetInput) !== Number(origOmzet));
+
+      const payload = {
+        rowIndex: document.getElementById('shRowIndex').value,
+        spvName: loggedInSpv,
+        toko: document.getElementById('shTokoName').value,
+        tahun: document.getElementById('shItemTahun').value,
+        bulan: document.getElementById('shItemBulan').value,
+        omzet: omzetInput,
+        updateOmzet: updateOmzet,
+        shrinkage: document.getElementById('inShrinkage').value
+      };
+
+      btn.disabled = true;
+      btnText.textContent = 'Menyimpan Data...';
+
+      try {
+        const res = await callApi('saveShrinkageData', { form: payload });
+        alertBox.classList.remove('d-none');
+
+        if (res.success) {
+          alertBox.style.backgroundColor = '#ecfdf5';
+          alertBox.style.color = '#065f46';
+          alertBox.style.border = '1px solid #a7f3d0';
+          alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-2 fs-5"></i> <strong>Berhasil:</strong> ${res.message}`;
+
+          const targetItem = shrinkageDataCache.items.find(x => String(x.rowIndex) === String(payload.rowIndex));
+          if (targetItem) {
+            if (payload.updateOmzet && payload.omzet !== '') {
+              targetItem.omzet = Number(payload.omzet);
+              targetItem.hasOmzetFormula = false;
+            }
+            targetItem.shrinkage = Number(payload.shrinkage) || 0;
+          }
+          renderShrinkageOverview(document.getElementById('shSelectToko').value);
+        } else {
+          alertBox.style.backgroundColor = '#fef2f2';
+          alertBox.style.color = '#991b1b';
+          alertBox.style.border = '1px solid #fecaca';
+          alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Gagal:</strong> ${res.message}`;
+        }
+      } catch (err) {
+        alertBox.classList.remove('d-none');
+        alertBox.style.backgroundColor = '#fef2f2';
+        alertBox.style.color = '#991b1b';
+        alertBox.style.border = '1px solid #fecaca';
+        alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Error:</strong> ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Simpan Omzet & Shrinkage';
+      }
+    }
+
+    // ==================== MODUL EVALUASI BULANAN ====================
+    function setRatingValue(targetId, val) {
+      document.getElementById(targetId).value = val || '';
+      const group = document.querySelector(`.rating-group[data-target="${targetId}"]`);
+      if (group) {
+        group.querySelectorAll('.rating-btn').forEach(btn => {
+          if (btn.getAttribute('data-val') == val) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+      }
+    }
+
+    async function fetchStoreData() {
+      try {
+        const res = await callApi('getSpvData', { spvName: loggedInSpv });
+        appDataCache = res;
+        const selectP = document.getElementById('selectPeriode');
+        let html = '<option value="" disabled selected>-- Pilih Periode --</option>';
+        res.periods.forEach(function(p) {
+          html += `<option value="${p}">${p}</option>`;
+        });
+        selectP.innerHTML = html;
+
+        if (res.periods.length === 1) {
+          selectP.value = res.periods[0];
+          renderStoreList();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderStoreList() {
+      const periode = document.getElementById('selectPeriode').value;
+      const selectT = document.getElementById('selectToko');
+      document.getElementById('storeInputForm').classList.add('d-none');
+      document.getElementById('statusStorePill').classList.add('d-none');
+
+      const stores = appDataCache.storeMap[periode] || [];
+      let html = '<option value="" disabled selected>-- Pilih Toko Binaan --</option>';
+      stores.forEach(function(item, idx) {
+        html += `<option value="${idx}">${item.kodeToko}</option>`;
+      });
+      selectT.innerHTML = html;
     }
 
     function loadStoreDetail() {
@@ -1007,12 +1335,12 @@
       document.getElementById('storeInputForm').classList.remove('d-none');
     }
 
-    function handleSave(e) {
+    async function handleSave(e) {
       e.preventDefault();
       const btn = document.getElementById('btnSave');
       const btnText = document.getElementById('btnSaveText');
       const alertBox = document.getElementById('saveAlert');
-      
+
       btn.disabled = true;
       btnText.textContent = 'Mengirim Laporan...';
 
@@ -1033,45 +1361,32 @@
         catatan: document.getElementById('inCatatan').value
       };
 
-      callApi('saveStoreData', { form: payload })
-        .then(function(res) {
-          btn.disabled = false;
-          btnText.textContent = 'Kirim Laporan Bulanan';
-          alertBox.classList.remove('d-none');
-          
-          if (res && res.success) {
-            alertBox.style.backgroundColor = '#ecfdf5';
-            alertBox.style.color = '#065f46';
-            alertBox.style.border = '1px solid #a7f3d0';
-            alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-2 fs-5" style="color: #0e9f6e;"></i> <strong>Laporan Diterima:</strong> Seluruh indikator evaluasi untuk <strong>${payload.kodeToko}</strong> telah berhasil diperbarui di sistem.`;
-            fetchStoreData(true);
-          } else {
-            alertBox.style.backgroundColor = '#fef2f2';
-            alertBox.style.color = '#991b1b';
-            alertBox.style.border = '1px solid #fecaca';
-            alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Gagal:</strong> ${res && res.message ? res.message : 'Gagal menyimpan data.'}`;
-          }
-        })
-        .catch(function(err) {
-          btn.disabled = false;
-          btnText.textContent = 'Kirim Laporan Bulanan';
-          alertBox.classList.remove('d-none');
+      try {
+        const res = await callApi('saveStoreData', { form: payload });
+        alertBox.classList.remove('d-none');
+
+        if (res.success) {
+          alertBox.style.backgroundColor = '#fff1f2';
+          alertBox.style.color = '#9f1239';
+          alertBox.style.border = '1px solid #fecdd3';
+          alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-2 fs-5 text-danger"></i> <strong>Laporan Diterima:</strong> Seluruh indikator evaluasi untuk <strong>${payload.kodeToko}</strong> telah berhasil diperbarui di sistem.`;
+          fetchStoreData();
+        } else {
           alertBox.style.backgroundColor = '#fef2f2';
           alertBox.style.color = '#991b1b';
           alertBox.style.border = '1px solid #fecaca';
-          alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Error Jaringan:</strong> ${err.message}`;
-        });
-    }
-
-    function logout() {
-      localStorage.removeItem(STORAGE_KEY);
-      loggedInSpv = '';
-      document.getElementById('loginPassword').value = '';
-      document.getElementById('appSection').classList.add('d-none');
-      document.getElementById('userPanel').classList.add('d-none');
-      document.getElementById('userPanel').classList.remove('d-flex');
-      document.getElementById('floatingBubbleNav').classList.add('d-none');
-      showLoginForm();
+          alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Gagal:</strong> ${res.message}`;
+        }
+      } catch (err) {
+        alertBox.classList.remove('d-none');
+        alertBox.style.backgroundColor = '#fef2f2';
+        alertBox.style.color = '#991b1b';
+        alertBox.style.border = '1px solid #fecaca';
+        alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> <strong>Error:</strong> ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Kirim Laporan Bulanan';
+      }
     }
   </script>
 </body>
