@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Portal Monitoring & Evaluasi Toko - NICESO</title>
+  <title>Portal Evaluasi Kinerja Toko - NICESO</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Icon Browser (Favicon) -->
@@ -606,7 +606,7 @@
     <!-- ================= DASHBOARD UTAMA ================= -->
     <div id="appSection" class="d-none">
 
-      <!-- NAVIGASI MODUL -->
+      <!-- NAVIGASI MODUL (OMZET & SHRINKAGE / EVALUASI BULANAN) -->
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div class="module-tabs">
           <button type="button" class="module-tab-btn active" id="tabBtnShrinkage" onclick="switchModule('shrinkage')">
@@ -976,9 +976,9 @@
     </div>
   </main>
 
-  <!-- FLOATING BUBBLE NAVIGASI BAWAH (OTOMATIS MENYESUAIKAN MODUL AKTIF) -->
+  <!-- FLOATING BUBBLE NAVIGASI BAWAH (OTOMATIS BERGANTI SESUAI MODUL) -->
   <nav id="floatingBubbleNav" class="bubble-nav-wrapper d-none" aria-label="Navigasi Cepat Formulir">
-    <!-- Bubble untuk Modul Omzet & Shrinkage -->
+    <!-- Bubble Nav Modul Omzet & Shrinkage -->
     <div id="bubbleNavShrinkage" class="bubble-nav">
       <button type="button" class="bubble-btn active" data-target="secShFilter" onclick="scrollToSection('secShFilter', this)">
         <i class="bi bi-funnel-fill"></i>
@@ -998,7 +998,7 @@
       </button>
     </div>
 
-    <!-- Bubble untuk Modul Evaluasi Bulanan -->
+    <!-- Bubble Nav Modul Evaluasi Bulanan -->
     <div id="bubbleNavEvaluasi" class="bubble-nav d-none">
       <button type="button" class="bubble-btn active" data-target="secFilter" onclick="scrollToSection('secFilter', this)">
         <i class="bi bi-shop"></i>
@@ -1024,7 +1024,7 @@
   </nav>
 
   <script>
-    // URL Web App Google Apps Script Anda
+    // URL Web App Google Apps Script
     const API_URL = 'https://script.google.com/macros/s/AKfycbwjwUA23sjFPyGrZ9PJCBw-VdXzXIb1PXcjVXalKgxXa5mJTazW2vs1EKSHk4H-9EsI/exec';
 
     const STORAGE_KEY = 'NICESO_SPV_AUTH';
